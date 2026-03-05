@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Verification Test</title>
+
+    <!-- Disable right click -->
+    <script>
+        document.addEventListener("contextmenu", e => e.preventDefault());
+    </script>
+
+    <!-- Tab switch detection -->
+   <script>
+let tabSwitched = false;
+
+document.addEventListener("visibilitychange", function () {
+    if (document.hidden && !tabSwitched) {
+        tabSwitched = true;
+        alert("Tab switching detected! Test will be submitted.");
+        document.querySelector("form").submit();
+    }
+});
+</script>
+
+</head>
+
+<body>
+<center>
+<h2>Skill Verification Test</h2>
+<p id="timer" style="color:red;font-weight:bold;"></p>
+
+<!-- Timer -->
+<script>
+let timeLeft = 300;
+const timer = setInterval(() => {
+  document.getElementById("timer").innerText =
+    "Time left: " + timeLeft + " seconds";
+  timeLeft--;
+  if (timeLeft < 0) {
+    clearInterval(timer);
+    alert("Time up! Submitting test.");
+    document.forms[0].submit();
+  }
+}, 1000);
+</script>
+</center>
+<form action="/result" method="post">
+
+{% for skill, qs in questions.items() %}
+    <hr>
+    <h3>{{ skill }}</h3>
+
+    {% for q in qs %}
+        {% set q_index = loop.index0 %}
+        <p><strong>{{ q.q }}</strong></p>
+
+        {% for opt in q.options %}
+            <input type="radio"
+                   name="{{ skill }}_{{ q_index }}"
+                   value="{{ opt }}"
+                   required>
+            {{ opt }}<br>
+        {% endfor %}
+        <br>
+    {% endfor %}
+{% endfor %}
+
+<center>
+<button type="submit">Submit Test</button>
+</center>
+</form>
+
+</body>
+</html>
+

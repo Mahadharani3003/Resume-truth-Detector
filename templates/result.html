@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.bg-icons i {
+  font-size: 110px;
+  color: #f0f0f0;
+}
+</style>
+
+</head>
+<body>
+
+<div class="bg-icons">
+  <i class="fa-brands fa-python"></i>
+  <i class="fa-brands fa-java"></i>
+  <i class="fa-brands fa-js"></i>
+  <i class="fa-solid fa-database"></i>
+  <i class="fa-brands fa-css3-alt"></i>
+</div>
+
+<h2>Resume Truth Score</h2>
+
+<h1>{{ score }}%</h1>
+<div class="chart-container">
+  <canvas id="scoreChart"></canvas>
+</div>
+
+
+{% if score >= 70 %}
+<p style="color:green;">✅ Status: Verified</p>
+{% else %}
+<p style="color:red;">⚠ Status: Skill Gap Detected</p>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const verified = Number("{{ score }}");
+  const remaining = 100 - verified;
+
+  const ctx = document.getElementById("scoreChart").getContext("2d");
+
+  new Chart(ctx, {
+    type: "doughnut",
+    data: {
+      labels: ["Verified", "Remaining"],
+      datasets: [{
+        data: [verified, remaining]
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false
+    }
+  });
+</script>
+
+</body>
+</html>

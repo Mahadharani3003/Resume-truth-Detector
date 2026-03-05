@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Truth Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.bg-icons i {
+  font-size: 110px;
+  color: #f0f0f0;
+}
+</style>
+</head>
+<body >
+<div class="bg-icons">
+  <i class="fa-brands fa-python"></i>
+  <i class="fa-brands fa-java"></i>
+  <i class="fa-brands fa-js"></i>
+  <i class="fa-solid fa-database"></i>
+  <i class="fa-brands fa-html5"></i>
+  <i class="fa-brands fa-css3-alt"></i>
+</div>
+<div class="container">
+    <h2>Resume Truth Detector</h2>
+    <p>Upload your resume to verify claimed skills</p>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="resume" accept=".pdf" required>
+        <button type="submit">Analyze Resume</button>
+    </form>
+</div>
+
+</body>
+</html>
